@@ -76,4 +76,4 @@ const CartPage = ({ cart, onClear, onChangeCount, onRemove }: CartPageProps) => 
     )
 }
 
-export default CartPageG
+export default CartPage
