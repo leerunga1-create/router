@@ -1,12 +1,16 @@
-import React from 'react'
-import { Link, NavLink } from 'react-router'
 
-const Header = ({ cartCount }) => {
+import { Link, NavLink } from 'react-router'
+type HeaderProps = {
+    cartCount: number
+}
+
+
+const Header = ({ cartCount }: HeaderProps) => {
     return (
         <header className='header'>
             <h1 className='logo'>
                 <Link to="/">
-                    ☕ 오늘의 카페
+                    🍔 오늘의 패스트푸드
                 </Link>
             </h1>
             <nav className="nav">

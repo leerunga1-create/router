@@ -1,7 +1,14 @@
-import React from 'react'
-import { Link, useNavigate } from 'react-router'
 
-const CartPage = ({ cart, onClear }) => {
+import { Link, useNavigate } from 'react-router'
+import type { CartItem } from '../type'
+type CartPageProps = {
+    cart: CartItem[]
+    onChangeCount: (id: number, delta: 1 | -1) => void
+    onRemove: (id: number) => void
+    onClear: () => void
+}
+
+const CartPage = ({ cart, onClear, onChangeCount, onRemove }: CartPageProps) => {
 
     const navigate = useNavigate()
     const totalCount = cart.reduce((sum, item) => sum + item.count, 0)
@@ -37,11 +44,17 @@ const CartPage = ({ cart, onClear }) => {
                             <p className="thumb" style={{ backgroundColor: item.color }}>{item.emoji}</p>
                             <div className="info">
                                 <h2 className="name">{item.name}</h2>
-                                <p className="option">{item.price.toLocaleString()}원 X {item.count}개</p>
+                                <p className="option">{item.price.toLocaleString()}원 </p>
+                                <div className="qty small">
+                                    <button onClick={() => onChangeCount(item.id, -1)}>-</button>
+                                    <span>{item.count}</span>
+                                    <button onClick={() => onChangeCount(item.id, 1)}>+</button>
+                                </div>
                             </div>
                             <p className="item-price">
                                 {(item.price * item.count).toLocaleString()}원
                             </p>
+                            <button className='remove-btn' onClick={() => onRemove(item.id)} aria-label='빼기'>X</button>
                         </li>
                     ))}
                 </ul>
@@ -63,4 +76,4 @@ const CartPage = ({ cart, onClear }) => {
     )
 }
 
-export default CartPage
+export default CartPageG
